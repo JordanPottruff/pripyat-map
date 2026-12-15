@@ -1,0 +1,216 @@
+file,id,x,y,confidence,basis
+roof_lu52_a.jpg,B151,0.30,0.55,high,"Nearest slab to the left of the arch; direction and distance fit (96°, 140 m)."
+roof_lu52_a.jpg,B122,0.76,0.62,high,"Nearest slab to the right; direction and distance fit (119°, 120 m)."
+roof_lu52_a.jpg,B166,0.47,0.34,high,"Brick 9-storey dormitory behind the left slab (107°, 230 m)."
+roof_lu52_a.jpg,B165,0.72,0.36,high,"Brick 9-storey dormitory behind the right slab (119°, 200 m)."
+roof_lu52_a.jpg,B152,0.05,0.42,medium,"Slab cut off by the left edge (81°, 170 m)."
+roof_lu52_a.jpg,B119,0.775,0.18,high,"The only 16-storey tower in this direction (123°, 490 m)."
+roof_lu52_a.jpg,B058,0.295,0.16,medium,"Left of the two distant towers (101°, 950 m); the pair's spacing matches the two Lazareva towers."
+roof_lu52_a.jpg,B056,0.455,0.155,medium,"Right of the two distant towers (109°, 1,120 m)."
+roof_lu52_a.jpg,B120,0.66,0.27,low,"Brown chain of tower sections behind the dormitories; nearest chain in this direction (118°, 330 m)."
+aerial_2019_drone.jpg,B058,0.503,0.33,high,"Nearer of the two 16-storey towers in line (154°, 710 m)."
+aerial_2019_drone.jpg,B056,0.476,0.27,high,"Farther of the two 16-storey towers (152°, 930 m)."
+aerial_2019_drone.jpg,B060,0.515,0.41,medium,"White L-shaped 9-storey block just in front of the nearer tower (155°, 620 m)."
+aerial_2019_drone.jpg,B168,0.19,0.50,medium,"White 9-storey block right of the Ferris wheel (131°, 540 m)."
+aerial_2019_drone.jpg,B128,0.27,0.51,low,"Left half of the long 5-storey row (137°, 520 m)."
+aerial_2019_drone.jpg,B127,0.36,0.51,low,"Right half of the long 5-storey row (143°, 500 m)."
+aerial_2019_drone.jpg,B030,0.425,0.68,medium,"Far pair of tower sections in the bottom-centre group (148°, 340 m)."
+aerial_2019_drone.jpg,B031,0.445,0.76,medium,"Short slab in the middle of the bottom-centre group (148°, 290 m)."
+aerial_2019_drone.jpg,B032,0.40,0.86,medium,"Nearest block of the bottom-centre group (146°, 260 m)."
+aerial_2019_drone.jpg,B039,0.20,0.87,medium,"Right part of the white slab at bottom left (130°, 270 m)."
+aerial_2019_drone.jpg,B040,0.05,0.92,low,"Left part of the white slab at bottom left, running out of frame."
+aerial_2019_drone.jpg,B146,0.60,0.62,medium,"Stack of three tower sections (161°, 390 m)."
+aerial_2019_drone.jpg,B145,0.665,0.59,medium,"White-and-red single slab between the towers (167°, 410 m)."
+aerial_2019_drone.jpg,B144,0.765,0.585,medium,"Pair of tower sections to the right of the slab (174°, 440 m)."
+aerial_2019_drone.jpg,B029,0.71,0.74,medium,"Large chain in front of those three (171°, 330 m)."
+aerial_2019_drone.jpg,B143,0.90,0.665,medium,"Long white 5-storey slab at the right (184°, 420 m)."
+aerial_2019_drone.jpg,B140,0.88,0.425,medium,"Very long white 9-storey slab, upper right (181°, 660 m)."
+aerial_2019_drone.jpg,B141,0.81,0.38,low,"Brown chain just beyond the long white slab (176°, 700 m)."
+roof_lu52_a.jpg,B133,0.42,0.21,medium,"White five-storey slab in the middle distance (106°, 470 m)."
+roof_lu52_a.jpg,B135,0.24,0.24,low,"Long pinkish chain at the left, right-hand part (97°, 520 m)."
+roof_lu52_a.jpg,B137,0.13,0.245,low,"Left end of the same pinkish chain (93°, 470 m)."
+roof_lu52_a.jpg,B059,0.19,0.185,low,"White five-storey row beyond the pinkish chain (91°, 920 m)."
+aerial_2019_drone.jpg,B059,0.425,0.47,medium,"Long narrow roof running away from the camera, left of the two towers (149°, 560 m)."
+aerial_2019_drone.jpg,B138,0.87,0.50,low,"Brown tower sections in front of the long white slab (181°, 580 m)."
+aerial_2019_drone.jpg,B111,0.775,0.31,low,"Far brown chain at upper right (176°, 880 m)."
+roof_lu52_b.jpg,B163,0.42,0.60,high,"Long block running away from the camera; its near end was left unfinished (59°, from 250 m)."
+roof_lu52_b.jpg,B038,0.355,0.20,medium,"16-storey tower straight beyond it (57°, 690 m); Heroiv Stalinhradu 12 stands directly behind and is hidden."
+roof_lu52_b.jpg,B152,0.92,0.75,high,"Nearest block, cut off by the right edge (81°, 170 m)."
+roof_lu52_b.jpg,B164,0.88,0.47,medium,"Unfinished brick block at the right (73°, 300 m)."
+roof_lu52_b.jpg,B161,0.48,0.36,low,"Left part of the long slab behind (63°, 610 m)."
+roof_lu52_b.jpg,B160,0.72,0.37,low,"Right part of the long slab behind (68°, 600 m)."
+roof_lu52_d.jpg,B163,0.60,0.60,high,"Long block running away from the camera, unfinished near end (59°)."
+roof_lu52_d.jpg,B038,0.415,0.21,medium,"16-storey tower beyond it (57°, 690 m)."
+roof_lu52_d.jpg,B161,0.58,0.31,low,"Left part of the long slab behind (63°, 610 m)."
+roof_lu52_d.jpg,B160,0.85,0.33,low,"Right part of the long slab behind (68°, 600 m)."
+roof_lu52_c.jpg,B152,0.69,0.20,high,"Near grey slab, left of the two (81°, 170 m)."
+roof_lu52_c.jpg,B151,0.90,0.25,high,"Nearest grey slab at the right edge (96°, 140 m)."
+roof_lu52_c.jpg,B163,0.40,0.17,medium,"Red-topped block with a grey unfinished end, in the centre (59°, 290 m)."
+roof_lu52_c.jpg,B038,0.378,0.105,medium,"16-storey tower behind it (57°, 690 m)."
+roof_lu52_c.jpg,B002,0.16,0.145,low,"Red-topped nine-storey block at the left (about 44°, 400 m)."
+iaea_aerial.jpg,B168,0.13,0.27,medium,"White nine-storey block left of the Ferris wheel (357°, 420 m)."
+iaea_aerial.jpg,B131,0.435,0.225,medium,"Pink block just right of the wheel (11°, 510 m)."
+iaea_aerial.jpg,B130,0.515,0.235,medium,"Taller white block right of it (17°, 420 m)."
+iaea_aerial.jpg,B126,0.55,0.25,low,"Brownish block joined to its right (18°, 380 m)."
+iaea_aerial.jpg,B129,0.645,0.245,medium,"Pinkish block further right (23°, 390 m)."
+iaea_aerial.jpg,B156,0.12,0.215,low,"Long slab on the far skyline, left (356°, 600 m)."
+iaea_aerial.jpg,B158,0.205,0.215,low,"Right-hand block on the far skyline (0°, 640 m)."
+panorama_2009.jpg,B092,0.64,0.61,high,"Large pinkish nine-storey block on the square: the 'White House' (68°, 190 m)."
+panorama_2009.jpg,B052,0.80,0.72,high,"Long five-storey slab in the right foreground (93°, 80 m)."
+panorama_2009.jpg,B168,0.173,0.60,medium,"White nine-storey block at the left (357°, 420 m)."
+panorama_2009.jpg,B058,0.02,0.545,medium,"16-storey tower at the far left edge (327°, 130 m)."
+panorama_2009.jpg,B081,0.875,0.595,low,"White tower right of the long slab (111°, 210 m)."
+panorama_2009.jpg,B072,0.935,0.575,low,"Tower further right (121°, 290 m)."
+roof_square_kurchatova_2016.jpg,B047,0.55,0.40,medium,"Long slab in the foreground, on the near side of the street."
+roof_square_kurchatova_2016.jpg,B053,0.10,0.33,medium,"Nearer of the two slabs joined end to end across the street."
+roof_square_kurchatova_2016.jpg,B054,0.42,0.19,medium,"Farther of the two joined slabs."
+roof_square_kurchatova_2016.jpg,B048,0.72,0.03,medium,"Nine-storey block at the far end of the foreground slab."
+roof_lu52_northwest.jpg,B124,0.2,0.4,high,"White 16-storey tower next door (304°, 220 m); the only one in this direction."
+roof_lu52_northwest.jpg,B167,0.3,0.5,high,"Nine-storey slab between the camera and the tower (311°, 170 m)."
+roof_lu52_northwest.jpg,B125,0.53,0.42,high,"Long five-storey slab behind (321°, 270 m)."
+lu58_from_above.jpg,B125,0.4,0.45,high,Named in the photo's title.
+drone_lazareva_tower.jpg,B056,0.56,0.5,medium,Geotag sits beside this tower; the other tower on the square is 200 m away.
+roof_square_east_2007.jpg,B052,0.1,0.9,medium,"Roof directly below the camera to the east (93°, 80 m)."
+roof_square_east_2007.jpg,B081,0.41,0.56,low,"Nearer white tower, left of the power plant (111°, 210 m)."
+roof_square_east_2007.jpg,B072,0.63,0.52,low,"Farther white tower, right of the power plant (121°, 290 m)."
+roof_square_east_2007.jpg,B087,0.2,0.68,low,"Long five-storey slab in the left foreground (101°, 160 m)."
+druzhby_9.jpg,B019,0.4,0.45,medium,Named in the photo's title.
+lu_4a.jpg,B097,0.75,0.45,low,"Named in the photo's title, but the long open galleries look unlike the other 111-60 slabs, so the address or the type may be off."
+lu_14.jpg,B101,0.65,0.3,medium,Named in the photo's title.
+budivelnykiv_32.jpg,B155,0.4,0.5,medium,Named in the photo's title.
+roof_hs12_east_2015.jpg,B009,0.224,0.781,high,"Nearest block, straight below to the east (84°, 124 m)."
+roof_hs12_east_2015.jpg,B154,0.193,0.625,medium,"Directly behind Budivelnykiv 24 on the same line (83°, 236 m)."
+roof_hs12_east_2015.jpg,B155,0.068,0.594,medium,"Stepped beige block with orange bands at the left edge; direction and distance fit (72°, 298 m)."
+roof_hs12_east_2015.jpg,B040,0.552,0.617,high,"Long left half of the bent slab pair (106°, 250 m)."
+roof_hs12_east_2015.jpg,B039,0.792,0.617,high,"Shorter right half of the bent slab pair (123°, 232 m)."
+roof_hs12_east_2015.jpg,B131,0.197,0.527,medium,"Lone short block out by the river side (84°, 588 m)."
+roof_hs12_east_2015.jpg,B129,0.422,0.512,low,"Left part of the distant group on Naberezhna Street (104°, 690 m); could be swapped with number 1."
+roof_hs12_east_2015.jpg,B126,0.500,0.508,low,"Right part of the distant group on Naberezhna Street (106°, 635 m); could be swapped with number 3."
+roof_hs12_east_2015.jpg,B168,0.841,0.512,medium,"White block beside the Ferris wheel (128°, 496 m)."
+roof_hs12_east_2015.jpg,B032,0.982,0.602,medium,"Block cut off by the right edge, first of the row along Heroiv Stalinhradu Street (141°, 212 m)."
+roof_hs12_southeast_2015.jpg,B040,0.057,0.438,high,"Left half of the bent slab pair (106°, 250 m)."
+roof_hs12_southeast_2015.jpg,B039,0.224,0.430,high,"Right half of the bent slab pair (123°, 232 m)."
+roof_hs12_southeast_2015.jpg,B168,0.307,0.285,medium,"White block beside the Ferris wheel (128°, 496 m)."
+roof_hs12_southeast_2015.jpg,B032,0.448,0.422,medium,"White block with balconies, nearest of the row beyond the roofs (141°, 212 m)."
+roof_hs12_southeast_2015.jpg,B031,0.552,0.438,medium,"Next block in the same row, right of number 6 (145°, 237 m)."
+roof_hs12_southeast_2015.jpg,B030,0.599,0.336,low,"Red-brown block showing behind number 4 (145°, 290 m)."
+roof_hs12_southeast_2015.jpg,B035,0.672,0.508,high,"Nine-storey roof directly below the camera (156°, 53 m)."
+roof_hs12_southeast_2015.jpg,B034,0.613,0.425,low,"Far end of the same line of roofs (148°, 108 m); where number 10 ends and this one starts is not clear from above."
+roof_hs12_southeast_2015.jpg,B056,0.662,0.227,medium,"Left of the two distant 16-storey towers (152°, 874 m); the two are within a degree of each other, so they could be swapped."
+roof_hs12_southeast_2015.jpg,B058,0.695,0.227,medium,"Right and slightly larger of the two distant towers, the nearer one (153°, 661 m)."
+roof_hs12_southeast_2015.jpg,B060,0.698,0.277,low,"Long pale block in front of the two towers (154°, 569 m)."
+roof_hs12_southeast_2015.jpg,B146,0.812,0.375,medium,"Large red-brown block on the right (161°, 332 m)."
+roof_hs12_southeast_2015.jpg,B145,0.927,0.383,low,"Block right of Sportyvna 19 (167°, 359 m)."
+roof_hs12_southeast_2015.jpg,B092,0.385,0.248,low,"Pale block in the distance left of centre; direction fits the White House (132°, 965 m)."
+roof_hs12_southwest_2019.jpg,B038,0.927,0.664,high,"The neighbouring 16-storey tower, 75 m away at the right edge."
+roof_hs12_southwest_2019.jpg,B033,0.707,0.758,high,"Nine-storey slab directly below (216°, 112 m)."
+roof_hs12_southwest_2019.jpg,B161,0.793,0.581,medium,"Pale block just behind number 7 (216°, 168 m)."
+roof_hs12_southwest_2019.jpg,B160,0.700,0.521,medium,"Long slab behind the two nearer ones (205°, 212 m)."
+roof_hs12_southwest_2019.jpg,B119,0.630,0.377,medium,"Lone 16-storey tower on the skyline (199°, 715 m)."
+roof_hs12_southwest_2019.jpg,B029,0.200,0.498,medium,"Largest and nearest of the pink blocks on the left (172°, 275 m)."
+roof_hs12_southwest_2019.jpg,B146,0.067,0.474,low,"Leftmost block of the pink group (161°, 332 m)."
+roof_hs12_southwest_2019.jpg,B144,0.313,0.474,low,"Right end of the pink group (175°, 383 m)."
+roof_hs12_southwest_2019.jpg,B143,0.437,0.480,medium,"Long white five-storey block among the trees (187°, 369 m)."
+roof_hs12_southwest_2019.jpg,B139,0.580,0.444,low,"Pink block left of the distant tower (196°, 409 m)."
+roof_lazareva7_2006.jpg,B056,0.913,0.485,high,"The 16-storey tower on the right (146°, 215 m)."
+roof_lazareva7_2006.jpg,B057,0.664,0.720,high,"Nine-storey roof directly below (140°, 122 m)."
+roof_lazareva7_2006.jpg,B052,0.410,0.492,high,"Five-storey slab across the yard (127°, 316 m)."
+roof_lazareva7_2006.jpg,B087,0.293,0.411,medium,"Next five-storey roof behind and left (122°, 440 m)."
+roof_lazareva7_2006.jpg,B081,0.361,0.346,medium,"Left of the two ten-storey towers on Lenina Avenue (124°, 531 m)."
+roof_lazareva7_2006.jpg,B072,0.474,0.319,medium,"Right of the two ten-storey towers on Lenina Avenue (129°, 680 m)."
+roof_lazareva7_2006.jpg,B085,0.488,0.381,low,"Short five-storey roof in front of the right tower (129°, 476 m)."
+roof_lazareva7_2006.jpg,B083,0.732,0.377,low,"Long five-storey roof right of centre (140°, 498 m)."
+roof_lazareva7_2006.jpg,B063,0.557,0.298,low,"Pale nine-storey block in the distance (133°, 833 m)."
+roof_lu38_east_2013.jpg,B058,0.335,0.174,high,"Left of the two 16-storey towers (81°, 537 m)."
+roof_lu38_east_2013.jpg,B056,0.658,0.167,high,"Right of the two 16-storey towers (98°, 657 m)."
+roof_lu38_east_2013.jpg,B118,0.792,0.694,medium,"Nearest block, directly below (111°, 67 m)."
+roof_lu38_east_2013.jpg,B115,0.583,0.458,medium,"Long block just behind the nearest one (113°, 118 m)."
+roof_lu38_east_2013.jpg,B117,0.677,0.299,medium,"Block below the right-hand tower (99°, 205 m)."
+roof_lu38_east_2013.jpg,B116,0.865,0.306,low,"Blocks on the right behind number 34 (112°, 193 m)."
+roof_lu38_east_2013.jpg,B142,0.552,0.285,medium,"Single block between the two towers' lines (92°, 244 m)."
+roof_lu38_east_2013.jpg,B141,0.401,0.285,medium,"Wide block below the left-hand tower (83°, 272 m)."
+roof_lu38_east_2013.jpg,B140,0.240,0.403,medium,"Long pale block on the left (71°, 220 m)."
+roof_lu38_north_2013.jpg,B038,0.333,0.236,high,"Left of the twin 16-storey towers (15°, 657 m)."
+roof_lu38_north_2013.jpg,B036,0.411,0.236,high,"Right of the twin 16-storey towers (19°, 715 m)."
+roof_lu38_north_2013.jpg,B003,0.073,0.312,medium,"Long white slab on the far left (358°, 509 m)."
+roof_lu38_north_2013.jpg,B153,0.229,0.285,low,"Slab left of the twin towers (11°, 601 m)."
+roof_lu38_north_2013.jpg,B137,0.307,0.361,medium,"Single pale block in front of the towers (15°, 246 m)."
+roof_lu38_north_2013.jpg,B133,0.271,0.535,medium,"Long five-storey roof in the trees below (17°, 141 m)."
+roof_lu38_north_2013.jpg,B135,0.562,0.368,medium,"Large stepped block in the centre (28°, 223 m)."
+roof_lu38_north_2013.jpg,B139,0.448,0.299,low,"Block showing behind the left end of Sportyvna 5 (23°, 308 m)."
+roof_lu38_north_2013.jpg,B134,0.875,0.597,medium,"Nearest block on the right (56°, 98 m)."
+roof_lu38_north_2013.jpg,B144,0.833,0.285,low,"Left of the distant group on the right (42°, 396 m)."
+roof_lu38_north_2013.jpg,B146,0.896,0.278,low,"Right of the distant group on the right (43°, 498 m)."
+lenina_32_13_shop.jpg,B092,0.500,0.380,high,The photo is of this building; named in its Commons category.
+lenina_1.jpg,B061,0.450,0.500,high,The photo is titled with this address.
+lenina_17.jpg,B081,0.600,0.450,high,The photo is titled with this address.
+lenina_1a.jpg,B062,0.600,0.450,high,The photo is titled with this address.
+lenina_1b.jpg,B063,0.500,0.450,high,The photo is titled with this address.
+lenina_2.jpg,B064,0.550,0.450,high,The photo is titled with this address.
+lenina_2_4_before.jpg,B064,0.480,0.420,low,One of the two nine-storey blocks with murals at the town entrance; which of the pair is number 2 is not settled.
+lenina_2_4_before.jpg,B066,0.820,0.380,low,The other block of the pair; could be swapped with number 2.
+lenina_22.jpg,B086,0.750,0.450,high,The photo is titled with this address.
+lenina_28.jpg,B090,0.350,0.500,high,The photo is titled with this address.
+lenina_30.jpg,B091,0.600,0.400,high,The photo is titled with this address.
+druzhby_13.jpg,B023,0.500,0.450,high,The photo is titled with this address.
+druzhby_15.jpg,B024,0.550,0.500,high,The photo is titled with this address.
+lazareva_8.jpg,B059,0.600,0.400,high,The photo is titled with this address.
+naberezhna_2a.jpg,B128,0.600,0.400,high,The photo is titled with this address.
+naberezhna_4.jpg,B168,0.400,0.600,high,The photo is titled with this address.
+lu_14a_from_above.jpg,B102,0.680,0.550,medium,Single nine-storey block in the foreground; the photo is titled with this address.
+lu_14a_from_above.jpg,B101,0.250,0.720,low,Five-storey slab in front of it; number 14 stands beside 14-А on the map.
+pv_kurchatova_from_north_1986.jpg,B042,0.243,0.649,high,"Nearest tower on the left (206°, 324 m)."
+pv_kurchatova_from_north_1986.jpg,B043,0.556,0.538,high,"Tower beside the street (215°, 369 m)."
+pv_kurchatova_from_north_1986.jpg,B044,0.474,0.391,high,"Wide nine-storey block just behind number 5 (213°, 486 m)."
+pv_kurchatova_from_north_1986.jpg,B041,0.013,0.656,medium,"Tower cut off by the left edge (197°, 330 m)."
+pv_kurchatova_from_north_1986.jpg,B045,0.725,0.370,high,"First long five-storey slab along the street (219°, 503 m)."
+pv_kurchatova_from_north_1986.jpg,B092,0.770,0.251,medium,"Large nine-storey block beyond the slab (222°, 648 m)."
+pv_kurchatova_from_north_1986.jpg,B046,0.893,0.189,low,"Next slab along the street (222°, 577 m)."
+pv_kurchatova_from_north_1986.jpg,B089,0.335,0.384,low,"Five-storey block behind the trees left of centre (209°, 523 m)."
+pv_kurchatova_from_north_1986.jpg,B088,0.273,0.265,low,"Five-storey slab further back on the left (207°, 605 m); could be number 22."
+pv_entrance_from_east_1986.jpg,B064,0.680,0.622,high,"Nearest tower at the entrance (269°, 197 m)."
+pv_entrance_from_east_1986.jpg,B066,0.774,0.566,high,"Second tower, just behind (276°, 245 m)."
+pv_entrance_from_east_1986.jpg,B063,0.592,0.454,medium,"Tower behind the pair on the other side of the avenue (270°, 361 m)."
+pv_entrance_from_east_1986.jpg,B061,0.312,0.517,medium,"Long five-storey slab behind the line of poplars (260°, 348 m)."
+pv_entrance_from_east_1986.jpg,B062,0.062,0.552,low,"Block at the left edge (247°, 364 m)."
+pv_entrance_from_east_1986.jpg,B065,0.228,0.415,low,"Slab behind Lenina 1 (259°, 475 m)."
+pv_entrance_from_east_1986.jpg,B069,0.789,0.447,low,"Long five-storey slab behind the two towers; direction fits Lenina 7 (280°, 428 m)."
+pv_entrance_from_east_1986.jpg,B072,0.974,0.384,medium,"Tower at the right edge (287°, 467 m)."
+pv_entrance_from_east_1986.jpg,B068,0.966,0.559,low,"Low block at the right edge (289°, 272 m)."
+pv_dormitory_2_1986.jpg,B016,0.500,0.450,high,"Titled as dormitory No. 2, which is Druzhby Narodiv 8."
+pv_dormitory_17_1986.jpg,B027,0.500,0.300,high,"Titled as dormitory No. 17, which is Entuziastiv 5."
+pv_kurchatova_7a_1986.jpg,B044,0.720,0.450,high,Titled with this address.
+wiki_lenina_7_a.jpg,B069,0.200,0.400,high,Shown on the Pripyat wiki page for this address.
+wiki_lenina_7_b.jpg,B069,0.500,0.400,high,Shown on the Pripyat wiki page for this address.
+wiki_budivelnykiv_19.jpg,B007,0.550,0.500,high,Shown on the Pripyat wiki page for this address.
+wiki_druzhby_3.jpg,B015,0.500,0.450,high,Shown on the Pripyat wiki page for this address.
+wiki_druzhby_4.jpg,B014,0.500,0.450,high,Shown on the Pripyat wiki page for this address.
+wiki_druzhby_8.jpg,B016,0.500,0.450,high,Shown on the Pripyat wiki page for this address.
+wiki_druzhby_10.jpg,B020,0.450,0.450,high,Shown on the Pripyat wiki page for this address.
+wiki_druzhby_12.jpg,B022,0.400,0.400,high,Shown on the Pripyat wiki page for this address.
+wiki_entuziastiv_1.jpg,B025,0.600,0.500,high,Shown on the Pripyat wiki page for this address.
+wiki_entuziastiv_3.jpg,B026,0.500,0.450,high,Shown on the Pripyat wiki page for this address.
+wiki_entuziastiv_5.jpg,B027,0.350,0.400,high,Shown on the Pripyat wiki page for this address.
+wiki_entuziastiv_15.jpg,B028,0.500,0.450,high,Shown on the Pripyat wiki page for this address.
+wiki_kurchatova_7a.jpg,B044,0.450,0.450,high,Shown on the Pripyat wiki page for this address.
+pv_druzhby_5_1972.jpg,B017,0.750,0.400,high,Titled with this address on PastVu.
+pv_lenina_13_1978.jpg,B076,0.500,0.450,high,Titled with this address on PastVu.
+pv_lenina_14_1971.jpg,B077,0.600,0.450,high,Titled with this address on PastVu.
+pv_lenina_15_1977.jpg,B078,0.750,0.400,high,Titled with this address on PastVu.
+pv_lenina_15a_1977.jpg,B079,0.500,0.400,high,Titled with this address on PastVu.
+pv_lesi_2_1972.jpg,B095,0.500,0.500,high,Titled with this address on PastVu.
+pv_lesi_26_1978.jpg,B110,0.450,0.350,medium,"Titled as Lesi Ukrainky 26; the tall block in the middle. Two buildings share this number in our list, and this is the nine-storey one."
+pv_lesi_28_1975.jpg,B112,0.550,0.500,medium,Titled as Lesi Ukrainky 28. Two blocks share this number; the camera spot is beside the western one.
+pv_lesi_28a_1979.jpg,B113,0.500,0.400,high,Titled with this address on PastVu.
+pv_lesi_30_yard_1988.jpg,B114,0.200,0.300,medium,The uploader's note says the single tower on the left is number 30.
+pv_lesi_52_1985.jpg,B123,0.550,0.550,high,Titled with this address; the sixteen-storey tower standing alone.
+pv_budivelnykiv_21_1986.jpg,B004,0.300,0.500,medium,Titled with this address; the nearer wall with the house-number plate.
+pv_kurchatova_33_35_1980.jpg,B054,0.489,0.763,high,"Long five-storey slab in the foreground; title names Kurchatova 33 (213°, 160 m)."
+pv_kurchatova_33_35_1980.jpg,B107,0.307,0.584,medium,"Five-storey slab behind it; title names Lesi Ukrainky 22 (202°, 237 m)."
+pv_kurchatova_33_35_1980.jpg,B055,0.819,0.487,medium,"Right half of the nine-storey pair; title names Kurchatova 35 (219°, 247 m)."
+pv_kurchatova_33_35_1980.jpg,B108,0.660,0.471,low,"Left half of the nine-storey pair (215°, 264 m); the title calls it 35-А, our list has it as Lesi Ukrainky 24."
+pv_lesi_42_44_1990.jpg,B121,0.337,0.538,medium,"Nearer, left-hand tower; title names numbers 42 to 44 and number 44 is the nearer one from the west."
+pv_lesi_42_44_1990.jpg,B120,0.769,0.513,medium,Right-hand tower of the pair; number 42.
+pv_budivelnykiv_24_28_1990.jpg,B011,0.173,0.385,low,Left block; title names numbers 24 to 28 and number 28 is the easternmost.
+pv_budivelnykiv_24_28_1990.jpg,B010,0.673,0.487,low,Right-hand block in front; likely number 26.
+pv_budivelnykiv_24_28_1990.jpg,B009,0.558,0.179,low,Block behind; likely number 24.
