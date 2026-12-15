@@ -6,13 +6,15 @@ Researched 12 December 2026.
 
 ## What to open
 
+Online: https://jordanpottruff.github.io/pripyat-map/
+
 | File | What it is |
 |---|---|
 | `map/index.html` | The map. Every footprint, housing coloured by type; click a block for details. |
 | `buildings_base.csv` | One row per housing block from OpenStreetMap: ID, address as mapped, storeys, footprint size, position. Generated, do not edit. |
 | `identifications.csv` | One row per block, kept by hand: corrected address, type, confidence, entrances, year, photos, sources, notes. **This is the source of truth.** |
 | `types.csv` | One row per building type: description, typical floor, plan and photo links, map colour. Kept by hand. |
-| `plans.csv` (kind `reconstruction` = our own drawing, not an original; the map flags it in red) and `plans/` | The saved floor-plan drawings and a table saying which type each belongs to. The map shows them when you click a block. The drawings belong to their sources (listed in the table); keep them for private reference. |
+| `plans.csv` (kind `reconstruction` = our own drawing, not an original; the map flags it in red) and `plans/` | The saved floor-plan drawings and a table saying which type each belongs to. The map shows them when you click a block. The drawings belong to their sources (listed in the table). |
 | `photos.csv`, `photo_tags.csv` and `photos/` | Overview photos (aerial and rooftop) and the buildings marked in each: position in the photo, confidence and the reasoning. `tools/view_from.py` lists what lies in each compass direction from a camera position, which is how the marks were worked out. |
 | `findings/` | The raw research notes each result came from. |
 
