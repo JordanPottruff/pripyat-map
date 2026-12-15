@@ -1,0 +1,8 @@
+category,label,colour,summary
+education,Education (schools & kindergartens),#4d89b8,"Schools, kindergartens, vocational college (GPTU-8), music school and training centres."
+culture,"Culture, sport & leisure",#b8763e,"Palace of Culture Energetik, Prometey cinema, Azure pool, Avanhard stadium, amusement park, cafes."
+healthcare,Healthcare (MSCh-126 & clinics),#c45b6f,"Hospital MSCh-126 complex, maternity ward, polyclinics, sanitary station, sanatorium."
+retail,"Retail, hotel & services",#8c74b8,"Department stores, grocery shops, canteens, Polissya Hotel, Yuvileinyi services house, post/comms."
+civic,"Civic, admin & emergency",#5c9e8f,"City Executive Committee, militia (RUVS), fire station, KGB office, bus station, checkpoint."
+industrial,"Industrial, Jupiter & utilities",#7b8494,"Jupiter Factory buildings, water/sewage pumping, greenhouses, warehouses, transformer substations."
+minor,Minor / unidentified non-residential,#c7c5bd,"Unlabelled sheds, garages, small shelters and other non-residential footprints."

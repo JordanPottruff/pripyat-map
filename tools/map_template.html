@@ -3,43 +3,51 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Pripyat residential buildings map</title>
-<meta name="claude:search" content="A map of the town of Pripyat showing the footprint of every building, with each residential block numbered and coloured by its Soviet standard building type. Click a block to see its address, storeys, footprint size, type, layout notes and source links. A searchable table of all blocks sits under the map. Also called a building inventory or housing series map.">
+<title>Pripyat buildings map</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f5fbf'/%3E%3Crect x='6' y='8' width='8' height='18' fill='%23fff'/%3E%3Crect x='17' y='13' width='9' height='13' fill='%23e0b030'/%3E%3C/svg%3E">
+<meta name="claude:search" content="A map of the town of Pripyat showing the footprint of every residential and non-residential building, numbered and coloured by Soviet standard building type or civic category. Click any building to see its address, storeys, footprint size, type, floor plans, tagged photos and source links.">
 <style>
-  :root { --bg:#f6f5f1; --panel:#fff; --ink:#22242a; --dim:#6b6f78; --line:#d9d7cf; --road:#e4e1d6; --other:#cfcdc6; --unk:#fff; --accent:#1f5fbf; }
+  :root { --bg:#f6f5f1; --panel:#fff; --ink:#22242a; --dim:#6b6f78; --line:#d9d7cf; --road:#e4e1d6; --other:#cfcdc6; --unk:#fff; --accent:#1f5fbf; --nrpin:#1b7f5a; }
   @media (prefers-color-scheme: dark) {
-    :root { --bg:#17181b; --panel:#1f2125; --ink:#e8e8ea; --dim:#9a9ea8; --line:#34373d; --road:#2c2f35; --other:#3d4047; --unk:#7b7f89; --accent:#7fb0ff; }
+    :root { --bg:#17181b; --panel:#1f2125; --ink:#e8e8ea; --dim:#9a9ea8; --line:#34373d; --road:#2c2f35; --other:#3d4047; --unk:#7b7f89; --accent:#7fb0ff; --nrpin:#3cc48f; }
   }
   * { box-sizing: border-box; }
   body { margin:0; font:14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; background:var(--bg); color:var(--ink); }
   header { padding:14px 18px 8px; }
   h1 { font-size:19px; margin:0 0 2px; }
   header p { margin:0; color:var(--dim); }
-  .layout { display:grid; grid-template-columns:minmax(0,1fr) 420px; gap:12px; padding:0 18px; }
+  .layout { display:grid; grid-template-columns:minmax(0,1fr) 430px; gap:12px; padding:0 18px; }
   @media (max-width: 900px) { .layout { grid-template-columns:1fr; } #mapwrap { height:55vh; min-height:320px; } aside { max-height:none; } }
   .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; }
   #mapwrap { position:relative; height:72vh; min-height:420px; overflow:hidden; touch-action:none; cursor:grab; }
   #mapwrap.drag { cursor:grabbing; }
   svg { width:100%; height:100%; display:block; }
   .road { fill:none; stroke:var(--road); stroke-linecap:round; stroke-linejoin:round; }
-  .other { fill:var(--other); }
-  .home { stroke:var(--ink); stroke-width:.8; cursor:pointer; }
+  .other { fill:var(--other); stroke:var(--dim); stroke-width:.55; cursor:pointer; fill-opacity:.72; }
+  .other.minor { fill-opacity:.42; stroke-width:.35; }
+  .other.sel { stroke:var(--accent); stroke-width:3; fill-opacity:.95; }
+  .other.fade { opacity:.14; }
+  .home { stroke:var(--ink); stroke-width:.85; cursor:pointer; }
   .home.unk { fill:var(--unk); stroke-dasharray:3 2; }
   .home.low { stroke-dasharray:3 2; }
   .home.sel { stroke:var(--accent); stroke-width:3; stroke-dasharray:none; }
-  .home.fade { opacity:.18; }
+  .home.fade { opacity:.16; }
   .num { font-size:9px; font-weight:600; text-anchor:middle; dominant-baseline:central; pointer-events:none; fill:var(--ink); paint-order:stroke; stroke:var(--panel); stroke-width:2.2px; }
-  svg.far .num { display:none; }
+  .nrlbl { font-size:7.5px; font-weight:600; text-anchor:middle; dominant-baseline:central; pointer-events:none; fill:var(--dim); paint-order:stroke; stroke:var(--panel); stroke-width:2px; }
+  svg.far .num, svg.far .nrlbl { display:none; }
+  svg.mid .nrlbl { display:none; }
   .street { font-size:11px; fill:var(--dim); text-anchor:middle; pointer-events:none; paint-order:stroke; stroke:var(--bg); stroke-width:3px; }
   .zoom { position:absolute; right:10px; top:10px; display:flex; flex-direction:column; gap:4px; }
   button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 10px; cursor:pointer; }
+  button.on { background:var(--accent); color:#fff; border-color:var(--accent); }
   aside { padding:12px 14px; max-height:72vh; overflow:auto; }
   h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--dim); margin:14px 0 6px; }
   h2:first-child { margin-top:0; }
   .leg { display:flex; align-items:center; gap:8px; padding:3px 4px; border-radius:5px; cursor:pointer; }
   .leg:hover, .leg.on { background:var(--bg); }
   .sw { width:14px; height:14px; border:1px solid var(--ink); border-radius:3px; flex:none; }
-  .leg span.n { margin-left:auto; color:var(--dim); font-variant-numeric:tabular-nums; }
+  .sw.nr { border-radius:50%; opacity:.85; }
+  .leg span.n { margin-left:auto; color:var(--dim); font-variant-numeric:tabular-nums; font-size:12.5px; }
   #detail dl, #tdetail dl { display:grid; grid-template-columns:auto 1fr; gap:2px 10px; margin:0; }
   #detail dt, #tdetail dt { color:var(--dim); }
   #detail dd, #tdetail dd { margin:0; overflow-wrap:anywhere; }
@@ -55,7 +63,9 @@
   .shot { position:relative; cursor:zoom-in; border:1px solid var(--line); border-radius:6px; overflow:hidden; }
   .shot img { width:100%; display:block; }
   .pin { position:absolute; transform:translate(-50%,-50%); min-width:20px; height:20px; padding:0 4px; border-radius:10px; background:#111c; color:#fff; border:2px solid #fff; font:600 11px/16px system-ui; text-align:center; white-space:nowrap; }
+  .pin.nr { background:#114a35d8; }
   .pin.me { background:var(--accent); border-color:#fff; z-index:2; }
+  .pin.me.nr { background:var(--nrpin); }
   .pin.low { border-style:dashed; }
   #stage { position:relative; display:inline-block; }
   #stage .pin { cursor:pointer; font-size:12px; }
@@ -73,6 +83,9 @@
   #box.photo img { max-width:min(100%, 1900px); display:block; }
   #box.fit img { width:94vw; height:calc(100vh - 40px); object-fit:contain; background:none; }
   .tablewrap { margin:12px 18px 24px; padding:10px 12px; overflow-x:auto; }
+  .tbar { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .pills { display:flex; flex-wrap:wrap; gap:4px; }
+  .pills button { font-size:12.5px; padding:4px 9px; }
   input { font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; background:var(--bg); color:var(--ink); width:260px; max-width:100%; }
   table { border-collapse:collapse; width:100%; margin-top:8px; font-size:13px; }
   th, td { text-align:left; padding:4px 8px; border-bottom:1px solid var(--line); white-space:nowrap; }
@@ -84,7 +97,7 @@
 </head>
 <body>
 <header>
-  <h1>Pripyat residential buildings</h1>
+  <h1>Pripyat buildings map</h1>
   <p id="sub"></p>
 </header>
 <div class="layout">
@@ -94,22 +107,33 @@
   </div>
   <aside class="card">
     <div id="typesview">
-      <h2>Building types</h2>
+      <h2>Residential building types</h2>
       <div id="legend"></div>
-      <p style="color:var(--dim);margin:10px 0 0">Click a type to see its floor plans and every photo that shows it. Click a building on the map, or a row in the table, for that building.</p>
+      <h2>Civic &amp; non-residential buildings</h2>
+      <div id="nrlegend"></div>
+      <p style="color:var(--dim);margin:10px 0 0">Click any residential type or civic category to see its floor plans and tagged photos. Click any footprint on the map, or any row in the table, for that building.</p>
     </div>
     <div id="tview" hidden>
-      <button class="backbtn">&larr; Building types</button>
+      <button class="backbtn">&larr; All building types</button>
       <div id="tdetail"></div>
     </div>
     <div id="bview" hidden>
-      <button class="backbtn">&larr; Building types</button>
+      <button class="backbtn">&larr; All building types</button>
       <div id="detail"></div>
     </div>
   </aside>
 </div>
 <div class="card tablewrap">
-  <input id="q" type="search" placeholder="Filter by street, number, type…" aria-label="Filter table">
+  <div class="tbar">
+    <input id="q" type="search" placeholder="Filter by ID, name, street, type…" aria-label="Filter table">
+    <div class="pills" id="scopePills">
+      <button data-scope="res" class="on">Residential</button>
+      <button data-scope="nr_notable">Civic &amp; landmarks</button>
+      <button data-scope="nr_all">All non-residential</button>
+      <button data-scope="all">Everything</button>
+      <button data-scope="nophoto">Residential (0 photos)</button>
+    </div>
+  </div>
   <table><thead><tr id="head"></tr></thead><tbody id="rows"></tbody></table>
 </div>
 <div id="box" role="dialog" aria-label="Full size view"><div id="stage"><img alt=""></div><div id="cap"></div></div>
@@ -120,17 +144,61 @@ const el = (t, a = {}, txt) => { const e = document.createElementNS(NS, t); for 
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const links = s => esc(s).replace(/https?:\/\/\S+/g, u => `<a href="${u}" target="_blank" rel="noopener">${u.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</a>`);
 const typeOf = Object.fromEntries(D.types.map(t => [t.type, t]));
+const catOf = Object.fromEntries((D.nr_cats || []).map(c => [c.category, c]));
+const isNR = id => String(id).startsWith('N');
+
+const homeById = Object.fromEntries(D.homes.map(h => [h.id, h]));
+const otherById = Object.fromEntries(D.others.filter(o => o.id).map(o => [o.id, o]));
+const tagsById = {};
+for (const t of D.tags) (tagsById[t.id] ||= []).push(t);
+const nPhotos = id => (tagsById[id] || []).length;
+
 const addr = h => h.address_corrected || (h.street ? `${h.street} ${h.number}`.trim() : '(no address on map)');
 const houseNo = h => h.address_corrected ? (h.address_corrected.match(/(\d\S*)(?: \/.*)?$/) || [, h.id])[1] : (h.number || h.id);
+const nrTitle = o => o.name_en || o.name_local || o.name || (o.address ? `${(catOf[o.category] || {}).label || o.osm_kind} · ${o.address}` : `${o.osm_kind || 'Building'} (${o.id})`);
+const labelOf = id => isNR(id) ? (otherById[id] ? nrTitle(otherById[id]) : id) : (homeById[id] ? addr(homeById[id]) : id);
+const shortPin = id => {
+  if (isNR(id)) {
+    const o = otherById[id];
+    if (!o) return id;
+    const base = (o.name_en || o.name_local || o.id).replace(/^MSCh-126\s+/, 'MSCh ').replace(/^Jupiter Factory:\s+/, 'Jupiter ');
+    return base.length > 16 ? base.slice(0, 15) + '…' : base;
+  }
+  const h = homeById[id];
+  if (!h) return id;
+  return (addr(h).match(/^[^\d(]*/)[0].replace(/\b(St|Ave)\b/g, '').trim().split(/\s+/).map(w => w[0]).join('') + ' ' + houseNo(h)).trim();
+};
 const pts = r => r.map(p => p.join(',')).join(' ');
 
 // ---- map ----
 const svg = document.getElementById('map'), wrap = document.getElementById('mapwrap');
 let vb = [...D.view];
-const setVB = () => { svg.setAttribute('viewBox', vb.join(' ')); svg.classList.toggle('far', vb[2] > 2600); };
+const setVB = () => {
+  svg.setAttribute('viewBox', vb.join(' '));
+  svg.classList.toggle('far', vb[2] > 2600);
+  svg.classList.toggle('mid', vb[2] > 1400);
+};
 const gRoad = svg.appendChild(el('g')), gOther = svg.appendChild(el('g')), gHome = svg.appendChild(el('g')), gText = svg.appendChild(el('g'));
 for (const r of D.roads) gRoad.appendChild(el('polyline', { class: 'road', points: pts(r.line), 'stroke-width': r.minor ? 3 : 9 }));
-for (const o of D.others) { const p = gOther.appendChild(el('polygon', { class: 'other', points: pts(o.ring) })); if (o.name) p.appendChild(el('title', {}, o.name)); }
+
+const shape = {};
+for (const o of D.others) {
+  const cat = catOf[o.category];
+  const minor = !o.category || o.category === 'minor';
+  const p = gOther.appendChild(el('polygon', { class: 'other' + (minor ? ' minor' : ''), points: pts(o.ring) }));
+  if (cat && !minor) p.style.fill = cat.colour;
+  const title = o.id ? `${o.id} · ${nrTitle(o)}${o.storeys ? ' · ' + o.storeys + ' st' : ''} · ${nPhotos(o.id)} photo${nPhotos(o.id) === 1 ? '' : 's'}` : (o.name || '');
+  if (title) p.appendChild(el('title', {}, title));
+  if (o.id) {
+    p.addEventListener('click', () => select(o.id));
+    shape[o.id] = p;
+    if (!minor && Number(o.footprint_m2 || 0) >= 600 && (o.name_en || o.name_local)) {
+      const shortLbl = (o.name_en || o.name_local).replace(/^Jupiter Factory:\s+/, '').replace(/^MSCh-126\s+/, 'MSCh ');
+      gText.appendChild(el('text', { class: 'nrlbl', x: o.c[0], y: o.c[1] }, shortLbl.length > 20 ? shortLbl.slice(0, 19) + '…' : shortLbl));
+    }
+  }
+}
+
 const named = {};
 for (const r of D.roads) if (r.name && !r.minor) {
   let len = 0; for (let i = 1; i < r.line.length; i++) len += Math.hypot(r.line[i][0] - r.line[i - 1][0], r.line[i][1] - r.line[i - 1][1]);
@@ -142,16 +210,17 @@ for (const n in named) {
   const x = (a[0] + b[0]) / 2, y = (a[1] + b[1]) / 2;
   gText.appendChild(el('text', { class: 'street', x, y, transform: `rotate(${ang} ${x} ${y})` }, n));
 }
-const shape = {};
+
 for (const h of D.homes) {
   const t = typeOf[h.type];
   const p = gHome.appendChild(el('polygon', { class: 'home' + (t ? '' : ' unk') + (h.confidence === 'low' ? ' low' : ''), points: pts(h.ring) }));
   if (t) p.style.fill = t.colour;
-  p.appendChild(el('title', {}, `${h.id} · ${addr(h)} · ${h.storeys} storeys · ${t ? t.label : 'not identified'}`));
+  p.appendChild(el('title', {}, `${h.id} · ${addr(h)} · ${h.storeys} storeys · ${t ? t.label : 'not identified'} · ${nPhotos(h.id)} photo${nPhotos(h.id) === 1 ? '' : 's'}`));
   p.addEventListener('click', () => select(h.id));
   gText.appendChild(el('text', { class: 'num', x: h.c[0], y: h.c[1] }, houseNo(h)));
   shape[h.id] = p;
 }
+
 function zoom(f, cx = vb[0] + vb[2] / 2, cy = vb[1] + vb[3] / 2) {
   const w = Math.min(D.box[2] * 1.5, Math.max(120, vb[2] * f)), k = w / vb[2];
   vb = [cx - (cx - vb[0]) * k, cy - (cy - vb[1]) * k, w, vb[3] * k]; setVB();
@@ -170,23 +239,39 @@ document.getElementById('zout').onclick = () => zoom(1.4);
 document.getElementById('zfit').onclick = () => { vb = [...D.view]; setVB(); };
 setVB();
 
-// ---- legend ----
+// ---- legends ----
 const counts = {}; for (const h of D.homes) counts[typeOf[h.type] ? h.type : ''] = (counts[typeOf[h.type] ? h.type : ''] || 0) + 1;
-const legend = document.getElementById('legend'); let only = null;
-const legRow = (key, label, colour) => {
+const legend = document.getElementById('legend');
+const legRow = (container, label, colour, countTxt, title, onClick, isNrSw) => {
   const d = document.createElement('div'); d.className = 'leg'; d.tabIndex = 0; d.setAttribute('role', 'button');
-  d.innerHTML = `<span class="sw" style="background:${colour}"></span><span>${esc(label)}</span><span class="n">${counts[key] || 0}</span>`;
-  d.title = (typeOf[key] || {}).summary || '';
-  const go = () => showType(key);
-  d.onclick = go; d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); go(); } };
-  legend.appendChild(d);
+  d.innerHTML = `<span class="sw${isNrSw ? ' nr' : ''}" style="background:${colour}"></span><span>${esc(label)}</span><span class="n">${esc(countTxt)}</span>`;
+  d.title = title || '';
+  d.onclick = onClick; d.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); onClick(); } };
+  container.appendChild(d);
 };
-for (const t of D.types) legRow(t.type, t.label, t.colour);
-legRow('', 'Not identified yet', 'var(--unk)');
-const done = D.homes.length - (counts[''] || 0);
-document.getElementById('sub').textContent = `${D.homes.length} residential blocks from OpenStreetMap footprints · ${done} with a building type · dashed outline = low confidence or unknown`;
+for (const t of D.types) {
+  const list = D.homes.filter(h => h.type === t.type);
+  const ph = list.filter(h => nPhotos(h.id) > 0).length;
+  legRow(legend, t.label, t.colour, `${ph}/${counts[t.type] || 0}`, t.summary, () => showType(t.type), false);
+}
+{
+  const list = D.homes.filter(h => !typeOf[h.type]);
+  const ph = list.filter(h => nPhotos(h.id) > 0).length;
+  legRow(legend, 'Not identified yet', 'var(--unk)', `${ph}/${counts[''] || 0}`, '', () => showType(''), false);
+}
 
-// ---- plans ----
+const nrLegend = document.getElementById('nrlegend');
+for (const c of (D.nr_cats || [])) {
+  const list = D.others.filter(o => o.id && o.category === c.category);
+  const ph = list.filter(o => nPhotos(o.id) > 0).length;
+  legRow(nrLegend, c.label, c.colour, `${ph}/${list.length}`, c.summary, () => showNRCat(c.category), true);
+}
+
+const resPhotographed = D.homes.filter(h => nPhotos(h.id) > 0).length;
+const nrPhotographed = D.others.filter(o => o.id && nPhotos(o.id) > 0).length;
+document.getElementById('sub').textContent = `${D.homes.length} residential (${resPhotographed} photographed) · ${D.others.length} non-residential (${nrPhotographed} photographed) · ${D.photos.length} photos (${D.tags.length} tags) · numbers show photographed/total`;
+
+// ---- plans & lightbox ----
 const KIND = { original: 'original drawing', redraw: 'redrawn by someone else', reconstruction: 'our reconstruction', text: 'specification', photo: 'photo' };
 const plansFor = type => { const list = D.plans.filter(p => p.type === type);
   if (!list.length) return '<p>No plan drawing found for this type yet.</p>';
@@ -198,10 +283,15 @@ function openBig(src, pins = '', caption = '') { bigImg.src = src; stage.querySe
   stage.insertAdjacentHTML('beforeend', pins); cap.innerHTML = caption; box.className = pins ? 'on photo' : 'on fit'; }
 function panelClick(e) {
   const shot = e.target.closest('.shot');
-  if (shot) return openPhoto(shot.dataset.file, 'type' in shot.dataset ? t => keyOf(home(t.id)) === shot.dataset.type : t => t.id === shot.dataset.id);
+  if (shot) {
+    if ('type' in shot.dataset) return openPhoto(shot.dataset.file, t => !isNR(t.id) && keyOf(homeById[t.id]) === shot.dataset.type);
+    if ('nrcat' in shot.dataset) return openPhoto(shot.dataset.file, t => isNR(t.id) && (otherById[t.id] || {}).category === shot.dataset.nrcat);
+    return openPhoto(shot.dataset.file, t => t.id === shot.dataset.id);
+  }
   if (e.target.matches('.plans img')) return openBig(e.target.src);
   const go = e.target.closest('[data-go]'); if (go) return select(go.dataset.go, true);
   const ty = e.target.closest('[data-totype]'); if (ty) return showType(ty.dataset.totype);
+  const nc = e.target.closest('[data-tonrcat]'); if (nc) return showNRCat(nc.dataset.tonrcat);
 }
 document.getElementById('detail').addEventListener('click', panelClick);
 document.getElementById('tdetail').addEventListener('click', panelClick);
@@ -214,80 +304,129 @@ box.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if (e.key === 'Escape') box.className = ''; });
 
 // ---- photos ----
-const shortAddr = h => (addr(h).match(/^[^\d(]*/)[0].replace(/\b(St|Ave)\b/g, '').trim().split(/\s+/).map(w => w[0]).join('') + ' ' + houseNo(h)).trim();
-const home = id => D.homes.find(h => h.id === id);
-const pinHtml = (t, hot, label) => `<span class="pin${hot(t) ? ' me' : ''}${t.confidence === 'low' ? ' low' : ''}" data-id="${t.id}" style="left:${t.x * 100}%;top:${t.y * 100}%" title="${esc(addr(home(t.id)))} · ${t.confidence} · ${esc(t.basis)}">${label}</span>`;
-const photosFor = id => { const mine = D.tags.filter(t => t.id === id);
-  if (!mine.length) return '<p>No overview photo tagged for this building yet.</p>';
+const pinHtml = (t, hot, label) => `<span class="pin${isNR(t.id) ? ' nr' : ''}${hot(t) ? ' me' : ''}${t.confidence === 'low' ? ' low' : ''}" data-id="${t.id}" style="left:${t.x * 100}%;top:${t.y * 100}%" title="${esc(labelOf(t.id))} · ${t.confidence} · ${esc(t.basis)}">${label}</span>`;
+const photosFor = id => { const mine = tagsById[id] || [];
+  if (!mine.length) return '<p>No photo tagged for this building yet.</p>';
   return '<div class="plans">' + mine.map(t => { const p = D.photos.find(q => q.file === t.file);
     return `<figure><div class="shot" data-file="${t.file}" data-id="${id}"><img src="${p.data}" alt="${esc(p.title)}" loading="lazy">${pinHtml(t, () => true, '●')}</div>
-      <figcaption><span class="tag">${t.confidence}</span>${esc(p.title)}, ${p.taken.slice(0, 4)}. ${esc(t.basis)}</figcaption></figure>`; }).join('') + '</div>'; };
+      <figcaption><span class="tag">${t.confidence}</span>${esc(p.title)}, ${esc((p.taken || '').slice(0, 4))}. ${esc(t.basis)}</figcaption></figure>`; }).join('') + '</div>'; };
 function openPhoto(file, hot) { const p = D.photos.find(q => q.file === file);
-  const pins = D.tags.filter(t => t.file === file).map(t => pinHtml(t, hot, esc(shortAddr(home(t.id))))).join('');
-  openBig(p.data, pins, `<strong>${esc(p.title)}</strong> · ${p.taken} · ${esc(p.author)}, ${esc(p.licence)} · <a href="${p.source}" target="_blank" rel="noopener">source</a><br>${esc(p.camera_note)} Hover a label for the address and reasoning; click it to jump to that building. Dashed = low confidence. Click anywhere else to close.`); }
+  const pins = D.tags.filter(t => t.file === file).map(t => pinHtml(t, hot, esc(shortPin(t.id)))).join('');
+  openBig(p.data, pins, `<strong>${esc(p.title)}</strong> · ${esc(p.taken)} · ${esc(p.author)}, ${esc(p.licence)} · <a href="${esc(p.source)}" target="_blank" rel="noopener">source</a><br>${esc(p.camera_note)} Hover a label for the building and reasoning; click it to jump to that building. Green = non-residential; dashed = low confidence.`); }
 
 const typesview = document.getElementById('typesview'), tview = document.getElementById('tview'), bview = document.getElementById('bview');
-const keyOf = h => typeOf[h.type] ? h.type : '';
+const keyOf = h => h && typeOf[h.type] ? h.type : '';
 const show = v => { for (const x of [typesview, tview, bview]) x.hidden = x !== v; document.querySelector('aside').scrollTop = 0; };
-function setOnly(key) { only = key; for (const h of D.homes) shape[h.id].classList.toggle('fade', key !== null && keyOf(h) !== key); }
-function unselect() { if (sel) shape[sel].classList.remove('sel'); sel = null; }
-function showTypes() { unselect(); setOnly(null); show(typesview); }
+function setFilter(pred) {
+  for (const h of D.homes) shape[h.id].classList.toggle('fade', pred ? !pred(h.id, 'res') : false);
+  for (const o of D.others) if (o.id && shape[o.id]) shape[o.id].classList.toggle('fade', pred ? !pred(o.id, 'nr') : false);
+}
+let sel = null;
+function unselect() { if (sel && shape[sel]) shape[sel].classList.remove('sel'); sel = null; }
+function showTypes() { unselect(); setFilter(null); show(typesview); }
 document.querySelectorAll('.backbtn').forEach(b => b.onclick = showTypes);
 
-// ---- one building type: its plans, every photo that shows it, and its buildings ----
+// ---- residential type view ----
 function showType(key) {
-  unselect(); setOnly(key);
+  unselect(); setFilter((id, kind) => kind === 'res' && keyOf(homeById[id]) === key);
   const t = typeOf[key], homes = D.homes.filter(h => keyOf(h) === key), ids = new Set(homes.map(h => h.id));
   const shots = D.photos.map(p => ({ p, tags: D.tags.filter(g => g.file === p.file && ids.has(g.id)) })).filter(x => x.tags.length);
-  const nPhotos = id => D.tags.filter(g => g.id === id).length;
   const photos = shots.length ? '<div class="plans">' + shots.map(({ p, tags }) =>
     `<figure><div class="shot" data-file="${p.file}" data-type="${esc(key)}"><img src="${p.data}" alt="${esc(p.title)}" loading="lazy">${tags.map(g => pinHtml(g, () => true, '●')).join('')}</div>
-      <figcaption>${esc(p.title)}, ${p.taken.slice(0, 4)}. Shows ${tags.map(g => `<span class="linkish" data-go="${g.id}">${esc(addr(home(g.id)))}</span>${g.confidence === 'low' ? ' (unsure)' : ''}`).join(', ')}.</figcaption></figure>`).join('') + '</div>'
-    : '<p>No overview photo shows a building of this type yet.</p>';
+      <figcaption>${esc(p.title)}, ${esc((p.taken || '').slice(0, 4))}. Shows ${tags.map(g => `<span class="linkish" data-go="${g.id}">${esc(addr(homeById[g.id]))}</span>${g.confidence === 'low' ? ' (unsure)' : ''}`).join(', ')}.</figcaption></figure>`).join('') + '</div>'
+    : '<p>No photo shows a building of this type yet.</p>';
   document.getElementById('tdetail').innerHTML = `<p style="margin:0 0 2px"><strong>${esc(t ? t.label : 'Not identified yet')}</strong></p>
     <p style="margin:0 0 8px">${homes.length} building${homes.length === 1 ? '' : 's'} · ${homes.filter(h => nPhotos(h.id)).length} with a photo${t ? '<br>' + esc(t.summary) : ''}</p>`
     + (t ? `<h2>Floor plans</h2><p style="margin:0 0 6px">${esc(t.layout)}</p>` + plansFor(key) : '')
-    + '<h2>Overview photos showing this type</h2>' + photos
+    + '<h2>Photos showing this type</h2>' + photos
     + '<h2>Buildings of this type</h2><div class="blist">' + homes.map(h => `<div data-go="${h.id}"><span>${esc(addr(h))}</span><span class="n">${nPhotos(h.id) ? nPhotos(h.id) + ' photo' + (nPhotos(h.id) > 1 ? 's' : '') : ''}</span></div>`).join('') + '</div>'
     + (t ? `<h2>Links</h2><dl>${t.plan_urls ? '<dt>More plans</dt><dd>' + links(t.plan_urls) + '</dd>' : ''}${t.photo_urls ? '<dt>Type photos</dt><dd>' + links(t.photo_urls) + '</dd>' : ''}</dl>` : '');
   show(tview);
 }
 
-// ---- detail ----
-let sel = null;
+// ---- non-residential category view ----
+function showNRCat(catKey) {
+  unselect(); setFilter((id, kind) => kind === 'nr' && (otherById[id] || {}).category === catKey);
+  const c = catOf[catKey] || { label: catKey, summary: '' };
+  const list = D.others.filter(o => o.id && o.category === catKey), ids = new Set(list.map(o => o.id));
+  const shots = D.photos.map(p => ({ p, tags: D.tags.filter(g => g.file === p.file && ids.has(g.id)) })).filter(x => x.tags.length);
+  const photos = shots.length ? '<div class="plans">' + shots.map(({ p, tags }) =>
+    `<figure><div class="shot" data-file="${p.file}" data-nrcat="${esc(catKey)}"><img src="${p.data}" alt="${esc(p.title)}" loading="lazy">${tags.map(g => pinHtml(g, () => true, '●')).join('')}</div>
+      <figcaption>${esc(p.title)}, ${esc((p.taken || '').slice(0, 4))}. Shows ${tags.map(g => `<span class="linkish" data-go="${g.id}">${esc(nrTitle(otherById[g.id]))}</span>${g.confidence === 'low' ? ' (unsure)' : ''}`).join(', ')}.</figcaption></figure>`).join('') + '</div>'
+    : '<p>No photo tagged for this category yet.</p>';
+  document.getElementById('tdetail').innerHTML = `<p style="margin:0 0 2px"><strong>${esc(c.label)}</strong></p>
+    <p style="margin:0 0 8px">${list.length} building${list.length === 1 ? '' : 's'} · ${list.filter(o => nPhotos(o.id)).length} with a photo${c.summary ? '<br>' + esc(c.summary) : ''}</p>`
+    + '<h2>Photos showing this category</h2>' + photos
+    + '<h2>Buildings in this category</h2><div class="blist">' + list.map(o => `<div data-go="${o.id}"><span>${esc(nrTitle(o))}</span><span class="n">${nPhotos(o.id) ? nPhotos(o.id) + ' photo' + (nPhotos(o.id) > 1 ? 's' : '') : ''}</span></div>`).join('') + '</div>';
+  show(tview);
+}
+
+// ---- single building detail (residential or non-residential) ----
 function select(id, pan) {
-  if (sel) shape[sel].classList.remove('sel');
+  unselect();
+  if (!shape[id]) return;
   show(bview);
-  sel = id; const h = D.homes.find(x => x.id === id), t = typeOf[h.type]; shape[id].classList.add('sel');
-  if (pan) { vb[0] = h.c[0] - vb[2] / 2; vb[1] = h.c[1] - vb[3] / 2; setVB(); wrap.scrollIntoView({ block: 'nearest' }); }
+  sel = id; shape[id].classList.add('sel');
   const row = (k, v) => v ? `<dt>${k}</dt><dd>${v}</dd>` : '';
-  const head = `<p style="margin:0 0 2px"><strong>${esc(addr(h))}</strong> · ${h.id}</p>
-    <p style="margin:0 0 8px"><span class="linkish" data-totype="${esc(keyOf(h))}">${t ? esc(t.label) : 'Type not identified'}</span> · ${h.storeys} storeys${h.sections ? ' · ' + esc(h.sections) + ' entrance' + (h.sections === '1' ? '' : 's') : ''}</p>`;
-  const plan = t ? `<h2>Floor plans</h2><p style="margin:0 0 6px">${esc(t.layout)}</p>` + plansFor(h.type) : '';
-  document.getElementById('detail').innerHTML = head + '<h2>In overview photos</h2>' + photosFor(h.id) + plan + `<h2>Details</h2><dl>
-    ${row('On the map as', esc(h.address_corrected ? ((h.street || 'no street') + ' ' + h.number).trim() : ''))}${row('Name', esc(h.name))}
-    ${row('Use', h.osm_kind)}${row('Footprint', `${h.footprint_m2} m² · about ${h.long_m} × ${h.short_m} m`)}
-    ${row('Confidence', esc(h.confidence))}${row('Built', esc(h.year))}
-    ${row('About the type', t ? esc(t.summary) : '')}
-    ${row('More plans', t ? links(t.plan_urls) : '')}${row('Type photos', t ? links(t.photo_urls) : '')}${row('This building', links(h.photos))}
-    ${row('Notes', esc(h.notes))}${row('Sources', links(h.sources))}
-    ${row('Map data', `<a href="https://www.openstreetmap.org/${h.osm}" target="_blank" rel="noopener">OpenStreetMap ${h.osm}</a>`)}</dl>`;
+  if (isNR(id)) {
+    const o = otherById[id], c = catOf[o.category];
+    if (pan) { vb[0] = o.c[0] - vb[2] / 2; vb[1] = o.c[1] - vb[3] / 2; setVB(); wrap.scrollIntoView({ block: 'nearest' }); }
+    const head = `<p style="margin:0 0 2px"><strong>${esc(nrTitle(o))}</strong> · ${o.id}</p>
+      <p style="margin:0 0 8px"><span class="linkish" data-tonrcat="${esc(o.category || 'minor')}">${c ? esc(c.label) : 'Non-residential'}</span>${o.storeys ? ' · ' + esc(o.storeys) + ' storeys' : ''}${o.address ? ' · ' + esc(o.address) : ''}</p>`;
+    document.getElementById('detail').innerHTML = head + '<h2>In photos</h2>' + photosFor(o.id) + `<h2>Details</h2><dl>
+      ${row('Local name', esc(o.name_local || o.name))}${row('Address', esc(o.address))}
+      ${row('OSM use', esc(o.osm_kind))}${row('Footprint', `${o.footprint_m2} m² · about ${o.long_m} × ${o.short_m} m`)}
+      ${row('Confidence', esc(o.confidence))}${row('Built', esc(o.year))}
+      ${row('External photos', links(o.photos))}${row('Notes', esc(o.notes))}${row('Sources', links(o.sources))}
+      ${row('Map data', `<a href="https://www.openstreetmap.org/${o.osm}" target="_blank" rel="noopener">OpenStreetMap ${o.osm}</a>`)}</dl>`;
+  } else {
+    const h = homeById[id], t = typeOf[h.type];
+    if (pan) { vb[0] = h.c[0] - vb[2] / 2; vb[1] = h.c[1] - vb[3] / 2; setVB(); wrap.scrollIntoView({ block: 'nearest' }); }
+    const head = `<p style="margin:0 0 2px"><strong>${esc(addr(h))}</strong> · ${h.id}</p>
+      <p style="margin:0 0 8px"><span class="linkish" data-totype="${esc(keyOf(h))}">${t ? esc(t.label) : 'Type not identified'}</span> · ${h.storeys} storeys${h.sections ? ' · ' + esc(h.sections) + ' entrance' + (h.sections === '1' ? '' : 's') : ''}</p>`;
+    const plan = t ? `<h2>Floor plans</h2><p style="margin:0 0 6px">${esc(t.layout)}</p>` + plansFor(h.type) : '';
+    document.getElementById('detail').innerHTML = head + '<h2>In photos</h2>' + photosFor(h.id) + plan + `<h2>Details</h2><dl>
+      ${row('On the map as', esc(h.address_corrected ? ((h.street || 'no street') + ' ' + h.number).trim() : ''))}${row('Name', esc(h.name))}
+      ${row('Use', h.osm_kind)}${row('Footprint', `${h.footprint_m2} m² · about ${h.long_m} × ${h.short_m} m`)}
+      ${row('Confidence', esc(h.confidence))}${row('Built', esc(h.year))}
+      ${row('About the type', t ? esc(t.summary) : '')}
+      ${row('More plans', t ? links(t.plan_urls) : '')}${row('Type photos', t ? links(t.photo_urls) : '')}${row('This building', links(h.photos))}
+      ${row('Notes', esc(h.notes))}${row('Sources', links(h.sources))}
+      ${row('Map data', `<a href="https://www.openstreetmap.org/${h.osm}" target="_blank" rel="noopener">OpenStreetMap ${h.osm}</a>`)}</dl>`;
+  }
   document.querySelector('aside').scrollTop = 0;
   if (!pan && matchMedia('(max-width: 900px)').matches) document.querySelector('aside').scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
 
 // ---- table ----
-const cols = [['id', 'ID'], ['addr', 'Address'], ['storeys', 'Storeys'], ['size', 'Footprint'], ['type', 'Type'], ['confidence', 'Confidence'], ['sections', 'Entrances'], ['year', 'Built'], ['notes', 'Notes']];
-const recs = D.homes.map(h => ({ ...h, addr: addr(h), size: `${h.long_m} × ${h.short_m} m`, type: typeOf[h.type] ? typeOf[h.type].label : '' }));
-let sortKey = 'id', sortDir = 1;
+const cols = [['id', 'ID'], ['addr', 'Address / Name'], ['photos', 'Photos'], ['storeys', 'Storeys'], ['size', 'Footprint'], ['type', 'Type / Category'], ['confidence', 'Confidence'], ['year', 'Built'], ['notes', 'Notes']];
+const recs = [
+  ...D.homes.map(h => ({ ...h, scope: 'res', addr: addr(h), photos: String(nPhotos(h.id)), size: `${h.long_m} × ${h.short_m} m`, type: typeOf[h.type] ? typeOf[h.type].label : '' })),
+  ...D.others.filter(o => o.id).map(o => ({ ...o, scope: o.category === 'minor' ? 'nr_minor' : 'nr_notable', addr: nrTitle(o) + (o.address ? ` (${o.address})` : ''), photos: String(nPhotos(o.id)), size: `${o.long_m} × ${o.short_m} m`, type: (catOf[o.category] || {}).label || o.osm_kind || '' })),
+];
+let sortKey = 'id', sortDir = 1, activeScope = 'res';
 const head = document.getElementById('head'), body = document.getElementById('rows'), q = document.getElementById('q');
 head.innerHTML = cols.map(c => `<th data-k="${c[0]}">${c[1]}</th>`).join('');
 head.onclick = e => { const k = e.target.dataset.k; if (!k) return; sortDir = k === sortKey ? -sortDir : 1; sortKey = k; draw(); };
+document.getElementById('scopePills').onclick = e => {
+  const b = e.target.closest('button[data-scope]'); if (!b) return;
+  activeScope = b.dataset.scope;
+  document.querySelectorAll('#scopePills button').forEach(x => x.classList.toggle('on', x === b));
+  draw();
+};
 function draw() {
   const f = q.value.trim().toLowerCase();
   const num = v => /^\d+$/.test(v) ? +v : NaN;
-  const list = recs.filter(r => !f || cols.some(c => String(r[c[0]] ?? '').toLowerCase().includes(f)))
-    .sort((a, b) => { const x = a[sortKey] ?? '', y = b[sortKey] ?? ''; return (isNaN(num(x)) || isNaN(num(y)) ? String(x).localeCompare(String(y), 'en', { numeric: true }) : num(x) - num(y)) * sortDir; });
+  const list = recs.filter(r => {
+    if (activeScope === 'res' && r.scope !== 'res') return false;
+    if (activeScope === 'nr_notable' && r.scope !== 'nr_notable') return false;
+    if (activeScope === 'nr_all' && r.scope === 'res') return false;
+    if (activeScope === 'nophoto' && (r.scope !== 'res' || r.photos !== '0')) return false;
+    return !f || cols.some(c => String(r[c[0]] ?? '').toLowerCase().includes(f)) || String(r.name_local || '').toLowerCase().includes(f);
+  }).sort((a, b) => {
+    const x = a[sortKey] ?? '', y = b[sortKey] ?? '';
+    return (isNaN(num(x)) || isNaN(num(y)) ? String(x).localeCompare(String(y), 'en', { numeric: true }) : num(x) - num(y)) * sortDir;
+  });
   body.innerHTML = list.map(r => `<tr data-id="${r.id}">${cols.map(c => `<td${c[0] === 'notes' ? ' class="wrap"' : ''}>${esc(r[c[0]])}</td>`).join('')}</tr>`).join('');
 }
 body.onclick = e => { const tr = e.target.closest('tr'); if (tr) select(tr.dataset.id, true); };
