@@ -3313,10 +3313,10 @@ r2_kpp_pripyat_1995.jpg,B013,0.110,0.140,high,9-storey tower Druzhby Narodiv St 
 r2_kpp_pripyat_1994.jpg,N122,0.650,0.280,high,1994 exterior of Pripyat Checkpoint booth and 'ГОРОД ОСОБОГО РЕЖИМА' / 'ПРИПЯТЬ' entrance signs (PastVu 1829739).
 r2_zhkh_lesi_5b_ext.jpg,N079,0.580,0.360,high,"Crisp exterior of 2-storey white-tiled City Housing & Utilities Directorate (ЖКГ/ЖКХ, Lesi Ukrainky St 5-B)."
 r2_zhkh_lesi_5b_1986.jpg,N079,0.920,0.350,high,"1986 courtyard view of City Housing & Utilities Directorate (ЖКХ, Lesi Ukrainky 5-B) at right edge (PastVu 1840921)."
-r2_zhkh_lesi_5b_1986.jpg,N015,0.480,0.350,high,Fire Station No. 38 building and radio tower visible in the center background SW of ЖКХ.
-r2_fire_zhkh_aerial_1986.jpg,N015,0.590,0.620,high,Fire Station No. 38 with hose-drying tower and radio mast in lower center.
+r2_zhkh_lesi_5b_1986.jpg,N084,0.480,0.350,high,Fire Station No. 38 (3-storey Fire Brigade wing with rooftop emblem) visible in center background SW of ЖКХ; hose-drying tower and radio mast rise behind pines to the right.
+r2_fire_zhkh_aerial_1986.jpg,N081,0.560,0.635,high,Fire Station No. 38 main bay beside hose-drying tower and radio mast in lower center.
 r2_fire_zhkh_aerial_1986.jpg,N079,0.360,0.420,high,"2-storey City Housing & Utilities Directorate (ЖКХ, Lesi Ukrainky 5-B) beside the vehicle lot above the Fire Station."
-r2_fire_zhkh_aerial_1986.jpg,N031,0.050,0.460,high,"3-storey City Police Department (Милиция, Lesi Ukrainky 5) at left edge beside ЖКХ."
+r2_fire_zhkh_aerial_1986.jpg,N019,0.050,0.460,high,"3-storey City Police Department (Милиция / RUVS, Lesi Ukrainky 5) at left edge beside ЖКХ."
 r2_jupiter_main_hall_roof.jpg,N150,0.520,0.450,high,"Rooftop overview across the entire 15,927 m² sawtooth-skylight Main Production Hall (Building No. 1) of Jupiter Factory."
 r2_jupiter_main_hall_roof.jpg,N004,0.720,0.250,high,Building No. 4 / Special Machinery Plant visible directly beyond Main Production Hall N150.
 r2_jupiter_main_hall_ext.jpg,N150,0.720,0.440,high,Street-level exterior of Jupiter Factory Building No. 1 Main Production Hall (white-tiled hall with terracotta stair towers).
@@ -3337,7 +3337,7 @@ r2_jupiter_wastewater_n186.jpg,N186,0.560,0.340,high,Geotagged Commons exterior 
 r2_pmk169_boiler_n201_aerial86.jpg,N201,0.530,0.860,high,2-storey gabled brick PMK-169 Boiler House and attached 1-storey garage bays in foreground; exact 3D wireframe match to OSM way/279667054.
 r2_pmk169_boiler_n201_aerial86.jpg,B125,0.220,0.540,high,5-storey Series 111-125 slab Lesi Ukrainky St 58 in mid-left foreground; exact 3D wireframe match.
 r2_pmk169_boiler_n201_aerial86.jpg,N156,0.085,0.630,medium,Site/foundations of utility substation compound NW of B125; matches 3D wireframe geometry.
-r2_pmk169_boiler_n201_aerial86.jpg,N035,0.275,0.505,high,2-storey Kindergarten No. 14 Malysh directly behind B125; exact 3D wireframe match.
+r2_pmk169_boiler_n201_aerial86.jpg,N035,0.275,0.505,high,"2-storey Kindergarten No. 13 ""Zolotaya Rybka"" directly behind B125; exact 3D wireframe match."
 r2_pmk169_boiler_n201_aerial86.jpg,B124,0.375,0.490,high,16-storey tower Lesi Ukrainky St 56 in center-left foreground; exact 3D wireframe match.
 r2_pmk169_boiler_n201_aerial86.jpg,B167,0.430,0.475,high,Unfinished 9-storey Series 84 block Lesi Ukrainky St 54 directly behind B124; exact 3D wireframe match.
 r2_pmk169_boiler_n201_aerial86.jpg,B123,0.530,0.410,high,16-storey tower Lesi Ukrainky St 52 along avenue; exact 3D wireframe match.

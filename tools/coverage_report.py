@@ -3,12 +3,34 @@
 Usage:
   python tools/coverage_report.py [--gaps] [--render-pins OUT_DIR [FILE1 ...]]
 """
-import csv, os, sys
+import csv, math, os, re, sys
 from collections import Counter, defaultdict
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 def path(*p): return os.path.join(HERE, *p)
 def table(name): return list(csv.DictReader(open(path(name), encoding="utf-8")))
+
+NR_LANDMARK_CHECKS = [
+    ("fire station", ("fire", "пожеж", "пожар")),
+    ("police department", ("police", "militia", "рувс", "міліц", "милиц")),
+    ("militia", ("police", "militia", "рувс", "міліц", "милиц")),
+    ("factory-kitchen", ("factory-kitchen", "фабрика-кухня")),
+    ("polissya hotel", ("polissya",)),
+    ("prometey cinema", ("prometey",)),
+    ("azure pool", ("azure", "лазур")),
+    ("bus station", ("bus station", "автостанц")),
+]
+DIR_PRE = (
+    "of ", "behind ", "beside ", "near ", "above ", "below ",
+    "left of ", "right of ", "between ", "toward ", "opposite ",
+    "from ", "facing ", "across ", "next to ", "linking ", "connecting ", "and ",
+)
+
+def _dist_m(a, b):
+    lat0 = (a[0] + b[0]) / 2.0
+    dx = (b[1] - a[1]) * 111320.0 * math.cos(math.radians(lat0))
+    dy = (b[0] - a[0]) * 110540.0
+    return math.hypot(dx, dy)
 
 def main():
     args = sys.argv[1:]
@@ -27,7 +49,12 @@ def main():
     photos = table("photos.csv")
     tags = table("photo_tags.csv")
 
+    coords = {bid: (float(r["lat"]), float(r["lon"])) for bid, r in base_b.items()}
+    for nid, r in base_n.items():
+        coords[nid] = (float(r["lat"]), float(r["lon"]))
+
     errors = []
+    warnings = []
     photo_files = set()
     for i, p in enumerate(photos, 2):
         fn = p["file"]
@@ -57,16 +84,46 @@ def main():
             errors.append(f"photo_tags.csv:{i} invalid coords ({t['x']}, {t['y']})")
         if t["confidence"] not in ("high", "medium", "low"):
             errors.append(f"photo_tags.csv:{i} invalid confidence {t['confidence']}")
+        # Semantic landmark-vs-ID check for non-residential tags (primary clause before ';')
+        if bid in nr_info:
+            nr_blob = (nr_info[bid].get("name_en", "") + " " + nr_info[bid].get("name_local", "")).lower()
+            bl_main = t["basis"].lower().split(";")[0]
+            for kw, expected_any in NR_LANDMARK_CHECKS:
+                pos = bl_main.find(kw)
+                if pos != -1:
+                    pre = bl_main[max(0, pos - 24):pos]
+                    if not any(p in pre for p in DIR_PRE) and not any(e in nr_blob for e in expected_any):
+                        errors.append(f"photo_tags.csv:{i} semantic mismatch {fn} {bid} ({nr_info[bid]['name_en']}) vs basis '{t['basis'][:70]}'")
+            for pat in (r"kindergarten\s+no\.\s*(\d+)", r"school\s+no\.\s*(\d+)"):
+                m_b = re.search(pat, bl_main)
+                if m_b and not any(p in bl_main[max(0, m_b.start() - 24):m_b.start()] for p in DIR_PRE):
+                    m_n = re.search(pat, nr_blob)
+                    if m_n and m_b.group(1) != m_n.group(1):
+                        errors.append(f"photo_tags.csv:{i} number mismatch {fn} {bid} ({nr_info[bid]['name_en']}) vs basis '{t['basis'][:70]}'")
         tags_by_id[bid].append(t)
         tags_by_file[fn].append(t)
+
+    # Spatial outlier check for small/medium-tag photos (2..10 tags)
+    for fn, ts in sorted(tags_by_file.items()):
+        if 2 <= len(ts) <= 10:
+            pts = [coords[t["id"]] for t in ts if t["id"] in coords]
+            if len(pts) >= 2:
+                med = (sorted(p[0] for p in pts)[len(pts) // 2], sorted(p[1] for p in pts)[len(pts) // 2])
+                for t in ts:
+                    if t["id"] in coords:
+                        d = _dist_m(coords[t["id"]], med)
+                        if d > 900:
+                            warnings.append(f"spatial outlier {fn} {t['id']} is {d:.0f}m from tag cluster median")
 
     unused_photos = [fn for fn in sorted(photo_files) if not tags_by_file[fn]]
     if unused_photos:
         errors.append(f"{len(unused_photos)} photos in photos.csv have 0 tags: {unused_photos[:5]}")
 
-    print(f"=== VALIDATION: {len(errors)} errors ===")
+    print(f"=== VALIDATION: {len(errors)} errors, {len(warnings)} warnings ===")
     for e in errors[:30]:
         print("  ERROR:", e)
+    for w in warnings[:20]:
+        print("  WARN:", w)
 
     # Residential stats
     b_zero = [bid for bid in sorted(base_b) if not tags_by_id[bid]]
