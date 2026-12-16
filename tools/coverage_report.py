@@ -24,6 +24,7 @@ DIR_PRE = (
     "of ", "behind ", "beside ", "near ", "above ", "below ",
     "left of ", "right of ", "between ", "toward ", "opposite ",
     "from ", "facing ", "across ", "next to ", "linking ", "connecting ", "and ",
+    "past ", "off ", "to ",
 )
 
 def _dist_m(a, b):
